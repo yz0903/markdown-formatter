@@ -42,11 +42,14 @@ BASE_RULE_IDS = [
     "consecutive-blanks",
     "heading-space",
     "heading-blank-lines",
+    "heading-hierarchy",
+    "heading-toc",
     "list-marker-style",
     "list-indent",
     "blockquote-space",
     "code-fence-style",
     "code-fence-spacing",
+    "unwrapped-code",
     "heading-depth",
     "long-paragraph",
     "english-spelling",
@@ -87,6 +90,14 @@ def _create_preset(
     chinese_custom_dict: Optional[str] = None,
     spell_check_code_blocks: bool = False,
     spell_min_word_length: int = 3,
+    # TOC options
+    toc_min_headings: int = 3,
+    toc_max_depth: int = 3,
+    toc_style: Literal["simple", "numbered"] = "simple",
+    toc_include_links: bool = True,
+    toc_title: str = "## Table of Contents",
+    toc_position: Literal["start", "after-first-heading"] = "start",
+    hierarchy_strict: bool = False,
 ) -> dict:
     """Helper to create a preset configuration."""
     if english_spell_ignore is None:
@@ -115,6 +126,13 @@ def _create_preset(
         "chinese_custom_dict": chinese_custom_dict,
         "spell_check_code_blocks": spell_check_code_blocks,
         "spell_min_word_length": spell_min_word_length,
+        "toc_min_headings": toc_min_headings,
+        "toc_max_depth": toc_max_depth,
+        "toc_style": toc_style,
+        "toc_include_links": toc_include_links,
+        "toc_title": toc_title,
+        "toc_position": toc_position,
+        "hierarchy_strict": hierarchy_strict,
     }
 
 
@@ -127,11 +145,33 @@ PRESETS = {
             "consecutive-blanks",
             "heading-space",
             "heading-blank-lines",
+            "heading-toc",
             "list-marker-style",
             "blockquote-space",
             "code-fence-style",
             "code-fence-spacing",
         ],
+    ),
+    "documentation": _create_preset(
+        enabled_rules=[
+            "trailing-spaces",
+            "eof-newline",
+            "consecutive-blanks",
+            "heading-space",
+            "heading-blank-lines",
+            "heading-hierarchy",
+            "heading-toc",
+            "list-marker-style",
+            "list-indent",
+            "blockquote-space",
+            "code-fence-style",
+            "code-fence-spacing",
+            "unwrapped-code",
+        ],
+        toc_min_headings=3,
+        toc_max_depth=3,
+        toc_style="simple",
+        toc_title="## Table of Contents",
     ),
     "github": _create_preset(
         enabled_rules=[
@@ -155,6 +195,7 @@ PRESETS = {
             "consecutive-blanks",
             "heading-depth",
             "long-paragraph",
+            "unwrapped-code",
         ],
     ),
     "writing": _create_preset(
@@ -177,6 +218,7 @@ PRESETS = {
             "blockquote-space",
             "code-fence-style",
             "code-fence-spacing",
+            "unwrapped-code",
         ],
     ),
     "ieee": _create_preset(
@@ -291,8 +333,13 @@ PRESETS = {
 PRESET_META = {
     "standard": {
         "label": "Standard",
-        "description": "Balanced rules for most use cases",
+        "description": "Balanced rules for most use cases with TOC generation",
         "rules_count": len(PRESETS["standard"]["enabled_rules"]),
+    },
+    "documentation": {
+        "label": "Documentation",
+        "description": "Full documentation preset with hierarchy validation and TOC",
+        "rules_count": len(PRESETS["documentation"]["enabled_rules"]),
     },
     "github": {
         "label": "GitHub",
