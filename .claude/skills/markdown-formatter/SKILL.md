@@ -1,6 +1,6 @@
 ---
 name: markdown-formatter
-description: 帮助使用 markdown-formatter 库进行 Markdown 格式化和检查，支持12个自动修复规则、9个检查规则、10个内置预设（standard, github, ieee, acm, apa, spellcheck 等），以及 CLI 和 Python API
+description: 帮助使用 markdown-formatter 库进行 Markdown 格式化和检查，支持14个自动修复规则、9个检查规则、11个内置预设（standard, documentation, github, ieee, acm, apa, spellcheck 等），以及 CLI 和 Python API
 argument-hint: [command] [files...]
 ---
 
@@ -10,9 +10,9 @@ markdown-formatter 是一个强大的 Python Markdown 格式化和检查工具�
 
 ## 核心特性
 
-- **12个自动修复规则**：修复空格、列表、标题、代码块等格式问题
+- **14个自动修复规则**：修复空格、列表、标题、代码块、目录生成等格式问题
 - **9个检查规则（lint-only）**：检测写作质量和学术格式问题
-- **10个内置预设**：standard、github、quality、writing、strict、ieee、acm、apa、spellcheck、english-spell
+- **11个内置预设**：standard、documentation、github、quality、writing、strict、ieee、acm、apa、spellcheck、english-spell
 - **多种导出格式**：Markdown、JSON、SARIF
 - **CLI 和 Python API**：灵活的集成方式
 
@@ -48,12 +48,18 @@ markdown-formatter format *.md --check --format sarif --output report.sarif
 
 markdown-formatter format doc.md --enable trailing-spaces --disable list-indent
 
+# TOC 生成选项
+
+markdown-formatter format doc.md --toc-style numbered --toc-depth 4
+
+# 禁用 TOC 生成
+
+markdown-formatter format doc.md --no-toc
+
 # 列出所有规则和预设
 
 markdown-formatter list-rules
 markdown-formatter list-presets
-
-```
 
 ### Python API 基本使用
 
@@ -76,14 +82,14 @@ print(f"应用的规则: {result.applied_rules}")
 print(f"发现的问题: {len(result.lint_results)}")
 print(result.formatted)
 
-
 ## 预设选择指南
 
 根据文档类型和需求选择合适的预设：
 
 ### 通用文档
 
-- **standard**：平衡的规则集，适合大多数用例（9个规则）
+- **standard**：平衡的规则集，适合大多数用例，包含 TOC 生成（10个规则）
+- **documentation**：完整文档预设，包含层级校验和 TOC 生成（11个规则）
 - **github**：针对 GitHub Flavored Markdown 优化，包含列表缩进（10个规则）
 - **writing**：最小干扰，仅修复关键问题（3个规则）
 
@@ -106,7 +112,6 @@ print(result.formatted)
 ## 常见使用场景
 
 ### 场景1：格式化 GitHub README
-
 
 # 使用 github 预设
 
@@ -138,7 +143,6 @@ markdown-formatter format doc.md --preset spellcheck
 
 markdown-formatter format doc.md --preset english-spell
 
-```
 
 ### 场景4：CI/CD 集成
 
@@ -177,6 +181,56 @@ result = engine.format(
 
 ```
 
+### 场景6：自动生成目录
+
+# 使用 documentation 预设（包含 TOC 生成）
+
+markdown-formatter format doc.md --preset documentation
+
+# 使用 numbered 样式生成 TOC
+
+markdown-formatter format doc.md --toc-style numbered
+
+# 自定义 TOC 深度
+
+markdown-formatter format doc.md --toc-depth 4
+
+# 禁用 TOC 生成
+
+markdown-formatter format doc.md --no-toc
+
+# Python API 中自定义 TOC
+
+result = engine.format(
+    content,
+    toc_title="## 目录",
+    toc_max_depth=4,
+    toc_style="numbered",
+    toc_position="start"
+)
+
+### 场景7：标题层级校验
+
+# 使用 documentation 预设（包含层级校验）
+
+markdown-formatter format doc.md --preset documentation --check
+
+# Python API 中启用层级校验
+
+result = engine.format(
+    content,
+    enabled_rules=["heading-hierarchy"],
+    hierarchy_strict=True
+)
+
+# 检查层级问题
+
+for issue in result.lint_results:
+    if issue.rule_id == "heading-hierarchy":
+        print(f"行 {issue.line}: {issue.message}")
+
+```
+
 ## 规则参考
 
 ### 自动修复规则（Fix Rules）
@@ -191,6 +245,8 @@ result = engine.format(
 
 - `heading-space`：确保 # 后有空格
 - `heading-blank-lines`：标准化标题前后的空行（默认前后各1行）
+- `heading-hierarchy`：校验标题层级连续性（检查规则，默认禁用）
+- `heading-toc`：自动生成或更新 Markdown 目录（自动修复规则，默认启用）
 
 #### 列表规则（LIST）
 
@@ -239,6 +295,19 @@ result = engine.format(
 - `heading_blank_lines_after`：标题后空行数（默认 1）
 - `max_heading_depth`：最大标题深度（默认 4）
 
+### TOC（目录）选项
+
+- `toc_min_headings`：至少有多少标题才生成目录（默认 3）
+- `toc_max_depth`：目录最大深度（默认 3）
+- `toc_style`：目录样式，"simple" 或 "numbered"（默认 "simple"）
+- `toc_include_links`：是否包含链接（默认 True）
+- `toc_title`：目录标题（默认 "## Table of Contents"）
+- `toc_position`：目录位置，"start" 或 "after-first-heading"（默认 "start"）
+
+### 层级校验选项
+
+- `hierarchy_strict`：是否严格要求第一个标题为 H1（默认 False）
+
 ### 空白选项
 
 - `max_consecutive_blank_lines`：最大连续空行数（默认 1）
@@ -272,7 +341,6 @@ result = engine.format(
 
 ### 创建和配置引擎
 
-
 from markdown_formatter import FormatEngine
 from markdown_formatter.presets.definitions import register_all_rules, get_preset
 
@@ -289,7 +357,6 @@ register_all_rules(engine)
 from markdown_formatter.rules import whitespace, heading
 engine.register_all(whitespace.whitespace_rules + heading.heading_rules)
 
-
 ### 格式化内容
 
 # 使用预设
@@ -305,8 +372,6 @@ result = engine.format(
     list_marker="*",
     max_consecutive_blank_lines=2
 )
-
-```
 
 ### 访问结果
 
@@ -395,7 +460,6 @@ markdown-formatter format *.md --check || echo "格式化问题被发现"
   run: |
     markdown-formatter format **/*.md --check --preset strict
 
-```
 
 ### 列表缩进问题
 
@@ -439,7 +503,6 @@ result = engine.format(content, figure_format="Fig. 1.")
 
 ### 批量处理文件
 
-
 # 格式化所有 Markdown 文件
 
 markdown-formatter format **/*.md --preset github
@@ -447,7 +510,6 @@ markdown-formatter format **/*.md --preset github
 # 使用 find（更精确的控制）
 
 find . -name "*.md" -exec markdown-formatter format {} --preset standard \;
-
 
 ### 自定义预设
 
@@ -473,7 +535,6 @@ def create_custom_preset():
 preset = create_custom_preset()
 result = engine.format(content, **preset)
 
-```
 
 ### 集成到构建系统
 
@@ -517,6 +578,9 @@ markdown-formatter format [OPTIONS] [FILES]...
 - `-f, --format FORMAT`：输出格式（markdown/json/sarif）
 - `-e, --enable RULE`：启用特定规则
 - `-d, --disable RULE`：禁用特定规则
+- `--toc-style STYLE`：TOC 样式（simple 或 numbered）
+- `--toc-depth DEPTH`：TOC 最大深度（默认：3）
+- `--no-toc`：禁用 TOC 生成
 
 ### list-rules 命令
 
@@ -527,8 +591,6 @@ markdown-formatter list-rules
 ### list-presets 命令
 
 markdown-formatter list-presets
-
-```
 
 列出所有可用预设及其描述。
 
@@ -546,6 +608,15 @@ markdown-formatter echo [OPTIONS] CONTENT
 4. **CI 集成**：在 CI 中使用检查模式确保代码质量
 5. **自定义配置**：根据项目需求创建自定义预设
 6. **拼写词典**：为项目添加自定义拼写词典以减少误报
+7. **TOC 生成**：
+   - 对于长文档（3+ 个标题）使用 `documentation` 预设自动生成 TOC
+   - 使用 `--toc-style numbered` 为技术文档生成编号目录
+   - 使用 `--no-toc` 在简单文档中禁用 TOC 生成
+   - 自定义 `toc_title` 以支持多语言（如 "## 目录"）
+8. **层级校验**：
+   - 在正式文档中启用 `heading-hierarchy` 规则
+   - 使用检查模式先验证层级结构
+   - 对于 GitHub README 等非正式文档可以禁用此规则
 
 ## 相关资源
 
