@@ -68,6 +68,17 @@ class RuleOptions:
     spell_check_code_blocks: bool = False
     spell_min_word_length: int = 3
 
+    # TOC options
+    toc_min_headings: int = 3
+    toc_max_depth: int = 3
+    toc_style: Literal["simple", "numbered"] = "simple"
+    toc_include_links: bool = True
+    toc_title: str = "## Table of Contents"
+    toc_position: Literal["start", "after-first-heading"] = "start"
+
+    # Hierarchy validation options
+    hierarchy_strict: bool = False  # 如果为 True，第一个标题必须是 H1
+
 
 @dataclass
 class LintResult:

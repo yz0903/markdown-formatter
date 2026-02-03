@@ -61,6 +61,23 @@ def cli() -> None:
     multiple=True,
     help="Disable specific rules",
 )
+@click.option(
+    "--toc-style",
+    type=click.Choice(["simple", "numbered"], case_sensitive=False),
+    default=None,
+    help="TOC style (simple or numbered)",
+)
+@click.option(
+    "--toc-depth",
+    type=int,
+    default=None,
+    help="Max TOC depth (default: 3)",
+)
+@click.option(
+    "--no-toc",
+    is_flag=True,
+    help="Disable TOC generation",
+)
 def format(
     files: tuple,
     preset: str,
@@ -69,6 +86,9 @@ def format(
     output_format: str,
     enable: tuple,
     disable: tuple,
+    toc_style: Optional[str],
+    toc_depth: Optional[int],
+    no_toc: bool,
 ) -> None:
     """
     Format markdown files.
@@ -102,6 +122,19 @@ def format(
         enabled = set(config.get("enabled_rules", []))
         enabled -= set(disable)
         config["enabled_rules"] = list(enabled)
+
+    # Handle TOC options
+    if no_toc:
+        # Disable TOC generation
+        enabled = set(config.get("enabled_rules", []))
+        enabled.discard("heading-toc")
+        config["enabled_rules"] = list(enabled)
+    elif toc_style or toc_depth is not None:
+        # Update TOC configuration
+        if toc_style:
+            config["toc_style"] = toc_style
+        if toc_depth is not None:
+            config["toc_max_depth"] = toc_depth
 
     # Process files
     exit_code = 0

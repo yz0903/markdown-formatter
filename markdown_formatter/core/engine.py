@@ -61,6 +61,7 @@ class FormatEngine:
         # 3. Process headings
         "heading-space",
         "heading-blank-lines",
+        "heading-toc",  # Generate TOC after heading formatting
         # 4. Process lists
         "list-marker-style",
         "list-indent",
@@ -219,6 +220,13 @@ class FormatEngine:
             "chinese_custom_dict": self._default_options.chinese_custom_dict,
             "spell_check_code_blocks": self._default_options.spell_check_code_blocks,
             "spell_min_word_length": self._default_options.spell_min_word_length,
+            "toc_min_headings": self._default_options.toc_min_headings,
+            "toc_max_depth": self._default_options.toc_max_depth,
+            "toc_style": self._default_options.toc_style,
+            "toc_include_links": self._default_options.toc_include_links,
+            "toc_title": self._default_options.toc_title,
+            "toc_position": self._default_options.toc_position,
+            "hierarchy_strict": self._default_options.hierarchy_strict,
         }
 
     def set_default_options(self, **options) -> None:
