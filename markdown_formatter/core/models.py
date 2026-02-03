@@ -58,6 +58,16 @@ class RuleOptions:
     table_format: str = "Table 1:"
     citation_style: Literal["ieee", "acm", "apa"] = "ieee"
 
+    # Spelling check options
+    enable_english_spell: bool = False
+    enable_chinese_spell: bool = False
+    english_spell_ignore: List[str] = field(default_factory=list)
+    chinese_spell_ignore: List[str] = field(default_factory=list)
+    english_custom_dict: Optional[str] = None
+    chinese_custom_dict: Optional[str] = None
+    spell_check_code_blocks: bool = False
+    spell_min_word_length: int = 3
+
 
 @dataclass
 class LintResult:

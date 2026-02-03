@@ -2,7 +2,7 @@
 Preset configurations for different use cases.
 """
 
-from typing import List, Literal
+from typing import List, Literal, Optional
 
 # Import all rules
 from ..rules import (
@@ -49,6 +49,8 @@ BASE_RULE_IDS = [
     "code-fence-spacing",
     "heading-depth",
     "long-paragraph",
+    "english-spelling",
+    "chinese-spelling",
 ]
 
 # Academic rule IDs
@@ -77,8 +79,21 @@ def _create_preset(
     figure_format: str = "Figure 1:",
     table_format: str = "Table 1:",
     citation_style: Literal["ieee", "acm", "apa"] = "ieee",
+    enable_english_spell: bool = False,
+    enable_chinese_spell: bool = False,
+    english_spell_ignore: List[str] = None,
+    chinese_spell_ignore: List[str] = None,
+    english_custom_dict: Optional[str] = None,
+    chinese_custom_dict: Optional[str] = None,
+    spell_check_code_blocks: bool = False,
+    spell_min_word_length: int = 3,
 ) -> dict:
     """Helper to create a preset configuration."""
+    if english_spell_ignore is None:
+        english_spell_ignore = []
+    if chinese_spell_ignore is None:
+        chinese_spell_ignore = []
+
     return {
         "enabled_rules": enabled_rules,
         "list_marker": list_marker,
@@ -92,6 +107,14 @@ def _create_preset(
         "figure_format": figure_format,
         "table_format": table_format,
         "citation_style": citation_style,
+        "enable_english_spell": enable_english_spell,
+        "enable_chinese_spell": enable_chinese_spell,
+        "english_spell_ignore": english_spell_ignore,
+        "chinese_spell_ignore": chinese_spell_ignore,
+        "english_custom_dict": english_custom_dict,
+        "chinese_custom_dict": chinese_custom_dict,
+        "spell_check_code_blocks": spell_check_code_blocks,
+        "spell_min_word_length": spell_min_word_length,
     }
 
 
@@ -235,6 +258,33 @@ PRESETS = {
         max_paragraph_chars=600,
         citation_style="apa",
     ),
+    "spellcheck": _create_preset(
+        enabled_rules=[
+            "trailing-spaces",
+            "eof-newline",
+            "heading-space",
+            "consecutive-blanks",
+            "heading-depth",
+            "long-paragraph",
+            "english-spelling",
+            "chinese-spelling",
+        ],
+        enable_english_spell=True,
+        enable_chinese_spell=True,
+    ),
+    "english-spell": _create_preset(
+        enabled_rules=[
+            "trailing-spaces",
+            "eof-newline",
+            "heading-space",
+            "consecutive-blanks",
+            "heading-depth",
+            "long-paragraph",
+            "english-spelling",
+        ],
+        enable_english_spell=True,
+        enable_chinese_spell=False,
+    ),
 }
 
 # Preset metadata
@@ -278,6 +328,16 @@ PRESET_META = {
         "label": "APA",
         "description": "Academic preset for APA style papers",
         "rules_count": len(PRESETS["apa"]["enabled_rules"]),
+    },
+    "spellcheck": {
+        "label": "Spell Check",
+        "description": "Enable both English and Chinese spelling checks",
+        "rules_count": len(PRESETS["spellcheck"]["enabled_rules"]),
+    },
+    "english-spell": {
+        "label": "English Spell",
+        "description": "Enable English spelling check only",
+        "rules_count": len(PRESETS["english-spell"]["enabled_rules"]),
     },
 }
 

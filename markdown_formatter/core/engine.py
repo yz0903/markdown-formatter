@@ -211,6 +211,14 @@ class FormatEngine:
             "figure_format": self._default_options.figure_format,
             "table_format": self._default_options.table_format,
             "citation_style": self._default_options.citation_style,
+            "enable_english_spell": self._default_options.enable_english_spell,
+            "enable_chinese_spell": self._default_options.enable_chinese_spell,
+            "english_spell_ignore": self._default_options.english_spell_ignore,
+            "chinese_spell_ignore": self._default_options.chinese_spell_ignore,
+            "english_custom_dict": self._default_options.english_custom_dict,
+            "chinese_custom_dict": self._default_options.chinese_custom_dict,
+            "spell_check_code_blocks": self._default_options.spell_check_code_blocks,
+            "spell_min_word_length": self._default_options.spell_min_word_length,
         }
 
     def set_default_options(self, **options) -> None:
