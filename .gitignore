@@ -69,3 +69,8 @@ Thumbs.db
 # Project specific
 *.bak
 .pytest_cache/
+
+# Test reports
+reports/*.json
+reports/*.md
+!reports/.gitkeep

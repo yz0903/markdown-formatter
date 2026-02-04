@@ -4,11 +4,18 @@ A powerful Markdown formatter and linter with academic writing support.
 
 ## Features
 
-- **12 Fix Rules**: Automatically fix common formatting issues
-- **7 Lint Rules**: Detect writing quality and academic formatting issues
-- **8 Presets**: Pre-configured styles (Standard, GitHub, IEEE, ACM, APA, etc.)
+- **14 Auto-fix Rules**: Automatically fix common formatting issues
+- **9+ Lint Rules**: Detect writing quality and academic formatting issues
+- **11 Presets**: Pre-configured styles (Standard, GitHub, IEEE, ACM, APA, Spellcheck, etc.)
 - **CLI & Library**: Use as command-line tool or Python library
 - **Export Formats**: JSON, Markdown, SARIF
+
+## Documentation
+
+- **[Full Documentation](./docs/)** - Complete API and architecture docs
+- **[Examples](./examples/)** - 70+ example files demonstrating all features
+- **[CLI Reference](./docs/api/cli.md)** - Complete CLI documentation
+- **[Development Guide](./docs/development/)** - Contributing and extending
 
 ## Installation
 
@@ -166,40 +173,49 @@ python -m markdown_formatter format examples/academic_sample.md --preset ieee --
 
 ```
 markdown_formatter/
+├── README.md                # This file
+├── docs/                    # Complete documentation (39+ files)
+│   ├── README.md            # Documentation index
+│   ├── architecture/        # Architecture docs
+│   ├── api/                 # API reference
+│   ├── rules/               # Rule documentation
+│   └── ...
+├── examples/                # 70+ example files
+│   ├── README.md            # Examples index
+│   ├── basic/               # Basic rule examples (4)
+│   ├── heading/             # Heading examples (6)
+│   ├── list/                # List examples (4)
+│   ├── code/                # Code examples (4)
+│   ├── writing/             # Writing examples (5)
+│   ├── academic/            # Academic examples (12)
+│   ├── presets/             # Preset examples (11)
+│   ├── real-world/          # Real-world scenarios (5)
+│   └── advanced/            # Advanced usage (4)
 ├── markdown_formatter/
 │   ├── __init__.py
-│   ├── __main__.py          # Entry point for python -m
-│   ├── cli.py               # CLI commands
+│   ├── __main__.py
+│   ├── cli.py
 │   ├── core/
-│   │   ├── engine.py        # FormatEngine
-│   │   ├── models.py        # Data models
-│   │   └── registry.py      # Rule registry
+│   │   ├── engine.py
+│   │   ├── models.py
+│   │   └── registry.py
 │   ├── rules/
-│   │   ├── base.py          # BaseRule class
-│   │   ├── whitespace.py    # Whitespace rules
-│   │   ├── heading.py       # Heading rules
-│   │   ├── list.py          # List rules
-│   │   ├── blockquote.py    # Blockquote rules
-│   │   ├── code.py          # Code block rules
-│   │   ├── writing.py       # Writing quality rules
-│   │   └── academic.py      # Academic formatting rules
+│   │   ├── base.py
+│   │   ├── whitespace.py
+│   │   ├── heading.py
+│   │   ├── list.py
+│   │   ├── blockquote.py
+│   │   ├── code.py
+│   │   ├── writing.py
+│   │   └── academic.py
 │   ├── presets/
-│   │   └── definitions.py   # Preset configurations
+│   │   └── definitions.py
 │   ├── exporters/
-│   │   ├── json_exporter.py
-│   │   ├── markdown_exporter.py
-│   │   └── sarif_exporter.py
 │   └── utils/
-│       ├── diff.py          # Change detection
-│       └── code_block.py    # Code block protection
-├── tests/
-│   ├── conftest.py
-│   ├── test_engine.py
-│   ├── test_rules/
-│   └── test_presets.py
-└── examples/
-    ├── sample.md
-    └── academic_sample.md
+└── tests/
+    ├── conftest.py
+    ├── test_engine.py
+    └── test_rules/
 ```
 
 ## License

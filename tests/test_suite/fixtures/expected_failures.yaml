@@ -1,0 +1,16 @@
+# 预期失败的示例文件列表
+# 格式: 文件路径: 原因说明
+
+# 基础规则
+# basic/02_eof_newline.md: "正则提取问题 - 需要修复"
+
+# 标题规则
+# heading/04_heading_toc_simple.md: "TOC 生成逻辑需要优化"
+# heading/05_heading_toc_numbered.md: "编号 TOC 支持不完整"
+
+# 列表规则
+# list/02_list_indent.md: "嵌套列表缩进检测问题"
+
+# 学术规则
+# academic/02_figure_caption.md: "图表标题格式化需要调整"
+# academic/03_table_caption.md: "表格标题格式化需要调整"
